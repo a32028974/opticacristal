@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script type="module" src="../opticos/js/guard.js"></script>
+  <meta charset="UTF-8">
+  <title>Gestión de Ventas - Óptica V12.7 16.25 </title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="top">
+      <a href="carga.html">
+  <button style="margin-top: 20px;">➕ Cargar Anteojo</button>
+</a>
+      <div>
+        <!-- Cuadro rojo -->
+        <div style="margin-bottom: 10px;">
+          <label for="top-vendedor"><strong>📈 Mejor vendedor:</strong></label>
+          <input id="top-vendedor" type="text" readonly style="border: 2px solid red; padding: 4px; font-weight: bold; width: 300px;">
+        </div>
+
+        <!-- Código de producto -->
+        <label for="codigo">Código del Artículo:</label>
+        <input type="text" id="codigo" placeholder="Ej: 11345">
+        <div id="spinner" style="display: none;">🔍 Buscando anteojo...</div>
+      </div>
+      <div class="acciones">
+        <button onclick="buscarArticulo()">Buscar</button>
+        <div id="fechaActual"></div>
+      </div>
+    </div>
+
+    <div id="resultados" class="tabla"></div>
+
+    <!-- Cuadro verde de ranking -->
+    <div style="border: 2px solid limegreen; padding: 10px; margin-top: 20px; width: 300px;" id="ranking-vendedores">
+      <strong>🏆 Ranking de Vendedores</strong>
+      <ul id="lista-vendedores" style="list-style: none; padding-left: 0;"></ul>
+    </div>
+
+    <!-- Acciones -->
+    <div class="acciones-venta">
+      <label for="vendedor">Nombre del Vendedor:</label>
+      <input type="text" id="vendedor" placeholder="Ej: Juan">
+      <button onclick="registrarVenta()">Registrar Venta</button>
+      <button onclick="eliminarVenta()">Eliminar Venta</button>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+  <div id="mensaje-flotante" style="position: fixed; top: 10px; left: 50%; transform: translateX(-50%); background: #28a745; color: white; padding: 10px 20px; border-radius: 5px; display: none; font-weight: bold; z-index: 1000;"></div>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ópticos • Acceso</title>
+
+  <style>
+    :root{--bg:#020617;--line:rgba(148,163,184,.18);--muted:#94a3b8;--txt:#e5e7eb;--acc:#22d3ee;--acc2:#38bdf8;--danger:#f87171;}
+    *{box-sizing:border-box;font-family:system-ui,Segoe UI,Arial,sans-serif}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(900px 450px at 50% 40%, #0b1b3a 0%, var(--bg) 60%, #02030a 100%);color:var(--txt)}
+    .card{width:min(420px,100%);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 25px 60px rgba(0,0,0,.55);backdrop-filter:blur(8px)}
+    .brand{display:flex;justify-content:center;margin-bottom:14px}
+    .brand img{height:54px;width:auto;display:block}
+    h1{margin:6px 0 18px;text-align:center;font-size:22px;font-weight:900}
+    .sub{margin:-10px 0 18px;text-align:center;color:rgba(148,163,184,.75);font-size:13px}
+    label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+    .field{margin:12px 0}
+    .input-wrap{position:relative}
+    input{width:100%;height:46px;padding:0 44px 0 14px;border-radius:12px;border:1px solid rgba(148,163,184,.22);background:rgba(2,6,23,.55);color:var(--txt);font-size:15px;outline:none}
+    input:focus{border-color:rgba(34,211,238,.85);box-shadow:0 0 0 4px rgba(34,211,238,.14)}
+    .eye-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:1px solid rgba(148,163,184,.18);background:rgba(15,23,42,.35);cursor:pointer;user-select:none}
+    .eye-btn svg{width:18px;height:18px;opacity:.9}
+    .row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:8px}
+    .remember{display:flex;gap:8px;align-items:center;color:rgba(148,163,184,.85);font-size:13px}
+    .remember input{width:16px;height:16px;margin:0}
+    button{width:100%;height:46px;margin-top:14px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#02111a;font-weight:900;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+    button:disabled{opacity:.65;cursor:not-allowed}
+    .spinner{width:16px;height:16px;border:2px solid rgba(2,17,26,.35);border-top-color:#02111a;border-radius:50%;animation:spin .8s linear infinite;display:none}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .msg{margin-top:12px;text-align:center;min-height:18px;font-size:14px;color:var(--danger)}
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="brand">
+      <img src="assets/frecwd-logo.svg" alt="FrecWD">
+    </div>
+
+    <h1>Ópticos</h1>
+    <div class="sub">Acceso privado al sistema</div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <div class="input-wrap">
+        <input id="email" type="email" placeholder="tu@mail.com" autocomplete="username">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="password">Contraseña</label>
+      <div class="input-wrap">
+        <input id="password" type="password" placeholder="********" autocomplete="current-password">
+        <div class="eye-btn" id="togglePwd" aria-label="Mostrar/ocultar contraseña">
+          <!-- cerrado -->
+          <svg id="eyeClosed" viewBox="0 0 24 24" fill="none">
+            <path d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M10.6 10.7a2.5 2.5 0 0 0 3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M6.5 6.7C4.3 8.3 2.9 10.2 2 12c2.2 4.4 6.6 7.5 10 7.5 1.8 0 3.7-.6 5.4-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M9 4.9A10 10 0 0 1 12 4.5c3.4 0 7.8 3.1 10 7.5-.6 1.2-1.4 2.3-2.4 3.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <!-- abierto -->
+          <svg id="eyeOpen" viewBox="0 0 24 24" fill="none" style="display:none">
+            <path d="M2 12s3.5-7.5 10-7.5S22 12 22 12s-3.5 7.5-10 7.5S2 12 2 12Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="remember">
+          <input type="checkbox" id="remember" checked>
+          Recordar sesión
+        </label>
+      </div>
+    </div>
+
+    <button id="btnLogin">
+      <span class="spinner" id="sp"></span>
+      <span id="btnText">Entrar</span>
+    </button>
+<button id="btnGoogle" style="margin-top:10px;background:transparent;border:1px solid rgba(148,163,184,.25);color:#e5e7eb">
+  Entrar con Google
+</button>
+
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <script type="module">
+    import { auth } from "./js/firebase.js";
+    import {
+  signInWithEmailAndPassword,
+  setPersistence,
+  browserLocalPersistence,
+  browserSessionPersistence,
+  signInWithPopup,
+  GoogleAuthProvider,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+
+    const $ = (id) => document.getElementById(id);
+    const pwd = $("password");
+
+    // ojo cerrado por defecto
+    $("togglePwd").addEventListener("click", () => {
+      const showing = pwd.type === "text";
+      pwd.type = showing ? "password" : "text";
+      $("eyeClosed").style.display = showing ? "block" : "none";
+      $("eyeOpen").style.display   = showing ? "none"  : "block";
+      pwd.focus();
+      try { pwd.setSelectionRange(pwd.value.length, pwd.value.length); } catch(e){}
+    });
+
+    pwd.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") $("btnLogin").click();
+    });
+
+    function setLoading(on){
+      $("btnLogin").disabled = on;
+      $("sp").style.display = on ? "inline-block" : "none";
+      $("btnText").textContent = on ? "Entrando..." : "Entrar";
+    }
+
+    $("btnLogin").addEventListener("click", async () => {
+      $("msg").textContent = "";
+      setLoading(true);
+
+      try {
+        const persistence = $("remember").checked
+          ? browserLocalPersistence
+          : browserSessionPersistence;
+
+        await setPersistence(auth, persistence);
+
+        await signInWithEmailAndPassword(
+          auth,
+          $("email").value.trim(),
+          pwd.value
+        );
+
+        location.href = "/apps/main/";
+
+      } catch (e) {
+        $("msg").textContent = "Email o contraseña incorrectos.";
+      } finally {
+        setLoading(false);
+      }
+    });
+// ✅ Lista blanca de correos permitidos (editá esta lista)
+const ALLOWED_EMAILS = new Set([
+  "frecwd@gmail.com",
+  "a32028974@gmail.com",
+  "opticacristalgerencia@gmail.com",
+"impresora07@gmail.com",
+"opticamostrador@gmail.com",
+"opticacristal1125@gmail.com",
+"pcfotos25@gmail.com",
+"gracincunegui@gmail.com",
+"rsolis630@gmail.com",
+"jimenaasolis@gmail.com",
+"fra.alt.11@gmail.com"
+  // agregá acá todos los mails que vos ya dejaste logueados en tablets/PCs
+]);
+
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: "select_account" });
+
+document.getElementById("btnGoogle").addEventListener("click", async () => {
+  document.getElementById("msg").textContent = "";
+  setLoading(true);
+
+  try {
+    const persistence = document.getElementById("remember").checked
+      ? browserLocalPersistence
+      : browserSessionPersistence;
+
+    await setPersistence(auth, persistence);
+
+    const cred = await signInWithPopup(auth, provider);
+
+    const email = (cred.user?.email || "").toLowerCase();
+
+    if (!ALLOWED_EMAILS.has(email)) {
+      await signOut(auth);
+      document.getElementById("msg").textContent = "Esta cuenta no tiene permiso.";
+      return;
+    }
+
+    location.href = "/apps/main/";
+
+  } catch (e) {
+    document.getElementById("msg").textContent = "No se pudo iniciar con Google.";
+  } finally {
+    setLoading(false);
+  }
+});
+
+  </script>
+</body>
+</html>

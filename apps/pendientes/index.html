@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trabajos pendientes • Óptica Cristal</title>
+  <link rel="icon" type="image/png" href="../main/logo.png" />
+
+  <!-- CSS semáforo (copiá tu app.css viejo acá) :contentReference[oaicite:7]{index=7} -->
+  <link rel="stylesheet" href="./css/app.css?v=2025-12-23" />
+</head>
+<body>
+  <div class="wrap" id="lista-trabajos">
+    <header>
+      <div class="card">
+        <div class="toolbar">
+          <img src="../main/logo.png" alt="Óptica Cristal" style="height:28px;border-radius:4px" />
+          <strong style="font-size:18px">🚦 Trabajos pendientes</strong>
+          <span class="spacer"></span>
+
+          <!-- volver al panel -->
+          <a class="hdr-btn" href="https://opticacristalsanmiguel.com.ar/apps/main/" style="text-decoration:none">
+            ⬅ Volver al panel
+          </a>
+        </div>
+
+        <div class="toolbar" style="margin-top:10px">
+          <input id="q" class="grow" placeholder="Buscar por N° trabajo, DNI o nombre…" />
+          <select id="limit" title="Cantidad de recientes a mostrar (sin búsqueda)">
+            <option value="100">100</option>
+            <option value="200">200</option>
+            <option value="500">500</option>
+            <option value="1000" selected>1000</option>
+          </select>
+          <button id="btnLoad" class="primary">Cargar</button>
+          <button id="btnClear" class="ghost">Limpiar</button>
+        </div>
+
+        <div id="progress" class="progress">
+          <span class="spinner"></span>
+          <span class="muted">Cargando…</span>
+        </div>
+
+        <div class="toolbar" style="margin-top:8px">
+          <div class="kpi" id="kpi">
+            <span>Mostrando <b id="count">0</b> de <b id="total">—</b></span>
+          </div>
+          <span class="spacer"></span>
+          <button id="exportCsv" class="ghost" title="Exportar CSV" disabled>⬇️ Exportar</button>
+        </div>
+      </div>
+
+      <div class="card" style="min-width:260px">
+        <div class="toolbar">
+          <label class="muted">Orden:</label>
+          <select id="sort">
+            <option value="pendientes" selected>Pendientes arriba</option>
+            <option value="recientes_desc">Recientes primero</option>
+            <option value="recientes_asc">Recientes abajo</option>
+            <option value="retira_asc">Retira ↑</option>
+            <option value="retira_desc">Retira ↓</option>
+            <option value="encargo_asc">Encargo ↑</option>
+            <option value="encargo_desc">Encargo ↓</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <div class="tableWrap" id="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha retira</th>
+            <th>Fecha encargo</th>
+            <th>N° Trabajo</th>
+            <th>Apellido y Nombre</th>
+            <th>Cristal</th>
+            <th>Armazón</th>
+            <th>Vendedor</th>
+            <th>Teléfono</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+      <div id="hint" class="muted">Listo.</div>
+      <div id="pageInfo" class="muted"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/pendientes.js?v=2025-12-23"></script>
+</body>
+</html>

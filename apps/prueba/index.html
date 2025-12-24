@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panel de accesos • Óptica Cristal</title>
+  <link rel="icon" href="./logo.png" />
+
+  <!-- Guard (Firebase/Auth) -->
+  <script type="module" src="../opticos/js/guard.js"></script>
+
+  <!-- Tu CSS del panel -->
+  <link rel="stylesheet" href="./panel.css" />
+
+  <style>
+    .top-meta{
+      margin-top:10px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      color: var(--muted); font-size: 13px;
+    }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px; padding:8px 10px;
+      border:1px solid var(--line); background:#fff; border-radius: 999px; line-height:1;
+    }
+    .chip strong{ color: var(--text); }
+
+    .wxMini{ display:none; max-width: 100%; }
+    .wxMini .wxI{ font-size:15px; line-height:1; }
+    .wxMini .wxT{
+      font-weight:900; color:var(--text); font-size:13px;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:520px;
+    }
+    @media (max-width:520px){ .wxMini .wxT{ max-width:280px; } }
+
+    .pill{
+      display:inline-flex; align-items:center; justify-content:center;
+      min-width:22px; height:22px; padding:0 8px; border-radius:999px;
+      border:1px solid var(--line); background:#fff;
+      font-size:12px; font-weight:900; margin-left:10px;
+    }
+
+    .section-head-actions{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./logo.png" alt="Óptica Cristal" />
+      <div>
+        <h1>Panel de accesos • Óptica Cristal</h1>
+        <p>Atajos rápidos para las herramientas</p>
+
+        <div class="top-meta">
+          <span class="chip">📅 <strong id="fechaHoy">—</strong></span>
+          <span class="chip">✨ <strong id="msgAuto">—</strong></span>
+
+          <span class="chip wxMini" id="wxMini" title="Clima">
+            <span class="wxI" id="wxMiniIcon">🌤️</span>
+            <span class="wxT" id="wxMiniText">Clima —</span>
+          </span>
+
+          <!-- Tus chips de fechas especiales si los tenés -->
+        </div>
+      </div>
+    </div>
+
+    <!-- (vacío a propósito) -->
+    <div class="top-actions"></div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- TRABAJOS -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>Trabajos</h2>
+          <span class="hint">Carga, búsqueda y seguimiento</span>
+        </div>
+
+        <div class="section-head-actions">
+          <a class="btn primary" href="https://opticacristalsanmiguel.com.ar/apps/entregado/">
+            Entregar trabajo
+          </a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <a class="tile" href="https://opticacristalsanmiguel.com.ar/apps/receta/">
+          <div class="t-title">Toma de recetas</div>
+          <div class="t-sub">Carga rápida</div>
+        </a>
+
+        <a class="tile" href="https://opticacristalsanmiguel.com.ar/apps/trabajos/">
+          <div class="t-title">Buscar trabajos</div>
+          <div class="t-sub">DNI / Nº trabajo</div>
+        </a>
+
+        <!-- ✅ NUEVO: Trabajos pendientes con contador de ROJOS -->
+        <a class="tile" href="https://opticacristalsanmiguel.com.ar/apps/pendientes/">
+          <div class="t-title">
+            Trabajos pendientes
+            <span class="pill" id="pendPill" title="Atrasados (ROJOS)">—</span>
+          </div>
+          <div class="t-sub">Semáforo: rojos, amarillos, celestes, verdes</div>
+        </a>
+
+        <a class="tile" href="https://opticacristalsanmiguel.com.ar/apps/listo/">
+          <div class="t-title">Marcar como LISTO</div>
+          <div class="t-sub">Avisos y estado</div>
+        </a>
+
+        <a class="tile" href="https://opticacristalsanmiguel.com.ar/apps/virtual/">
+          <div class="t-title">Taquilla laboratorio</div>
+          <div class="t-sub">Seguimiento</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- STOCK -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Stock</h2>
+        <span class="hint">Consulta, altas/bajas, etiquetas</span>
+      </div>
+
+      <div class="grid">
+        <a class="tile" href="https://opticacristalsanmiguel.com.ar/apps/stock/">
+          <div class="t-title">Buscador de stock</div>
+          <div class="t-sub">Número / código</div>
+        </a>
+
+        <a class="tile" href="https://opticacristalsanmiguel.com.ar/apps/ranking/">
+          <div class="t-title">Bajar anteojos del stock</div>
+          <div class="t-sub">Salida / venta</div>
+        </a>
+
+        <a class="tile" href="https://opticacristalsanmiguel.com.ar/apps/carga/">
+          <div class="t-title">Subir anteojos al stock</div>
+          <div class="t-sub">Alta / carga</div>
+        </a>
+
+        <a class="tile" href="https://opticacristalsanmiguel.com.ar/apps/etiquetas/">
+          <div class="t-title">Imprimir etiquetas</div>
+          <div class="t-sub">Precios / códigos</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- UTILIDADES -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Utilidades</h2>
+        <span class="hint">Comprobantes, vouchers, obras sociales</span>
+      </div>
+
+      <div class="grid">
+        <a class="tile" href="https://opticacristalsanmiguel.com.ar/apps/ticket/">
+          <div class="t-title">Emitir ticket</div>
+          <div class="t-sub">Impresión / comprobante</div>
+        </a>
+
+        <a class="tile" href="https://opticacristalsanmiguel.com.ar/apps/giftcard/">
+          <div class="t-title">Voucher regalo</div>
+          <div class="t-sub">QR / código</div>
+        </a>
+
+        <a class="tile" href="https://opticacristalsanmiguel.com.ar/apps/wa/list.html">
+          <div class="t-title">
+            WhatsApp
+            <span class="pill" id="waPill" title="Pendientes WhatsApp">—</span>
+          </div>
+          <div class="t-sub">Ver pendientes + responder</div>
+        </a>
+
+        <a class="tile" href="https://nuvalid.puntosalud.ar/#/inicio">
+          <div class="t-title">OSDE (portal)</div>
+          <div class="t-sub">Autorizaciones</div>
+        </a>
+      </div>
+    </section>
+
+    <footer class="foot">© Óptica Cristal • Accesos rápidos</footer>
+  </main>
+
+  <script>
+    /**************************************************************
+     * CONFIG (1 sola vez)
+     * Este es el MISMO del main.js viejo (action=tablero). :contentReference[oaicite:4]{index=4}
+     **************************************************************/
+    const PENDIENTES_API_URL = 'https://opticacristalsanmiguel.com.ar/apps/pendientes/proxy_pendientes.php';
+
+    /**************************************************************
+     * FECHA + EFEMÉRIDES
+     **************************************************************/
+    function cap(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+
+    async function setFechaYMensaje(){
+      const now = new Date();
+      const fecha = new Intl.DateTimeFormat("es-AR", { weekday:"long", day:"2-digit", month:"2-digit" }).format(now);
+      const fechaEl = document.getElementById("fechaHoy");
+      if (fechaEl) fechaEl.textContent = cap(fecha);
+
+      try{
+        const r = await fetch("./efemerides.php", { cache:"no-store" });
+        const j = await r.json();
+        const msgEl = document.getElementById("msgAuto");
+        if (msgEl) msgEl.textContent = (j && j.ok) ? j.msg : "—";
+      }catch(e){
+        const msgEl = document.getElementById("msgAuto");
+        if (msgEl) msgEl.textContent = "—";
+      }
+    }
+
+    /**************************************************************
+     * WHATSAPP PENDIENTES
+     **************************************************************/
+    async function refreshWA(){
+      try{
+        const r = await fetch("https://opticacristalsanmiguel.com.ar/apps/wa/pending.php", { cache:"no-store" });
+        const j = await r.json();
+        const pill = document.getElementById("waPill");
+        if(!pill) return;
+
+        if(j && j.ok){
+          const n = Number(j.count || 0);
+          pill.textContent = String(n);
+          pill.style.display = (n === 0) ? "none" : "inline-flex";
+        }else{
+          pill.textContent = "—";
+          pill.style.display = "inline-flex";
+        }
+      }catch(e){
+        const pill = document.getElementById("waPill");
+        if(pill){
+          pill.textContent = "—";
+          pill.style.display = "inline-flex";
+        }
+      }
+    }
+
+    /**************************************************************
+     * MINI CLIMA (sin horas)
+     **************************************************************/
+    const DEFAULT_LAT = -34.543;
+    const DEFAULT_LON = -58.711;
+
+    function wxCodeToText(code){
+      const map = {0:"Despejado",1:"Mayormente despejado",2:"Parcialmente nublado",3:"Nublado",45:"Niebla",48:"Niebla",51:"Llovizna",53:"Llovizna",55:"Llovizna",61:"Lluvia",63:"Lluvia",65:"Lluvia",71:"Nieve",73:"Nieve",75:"Nieve",80:"Chubascos",81:"Chubascos",82:"Chubascos",95:"Tormenta",96:"Tormenta",99:"Tormenta"};
+      return map[code] || `Clima (${code})`;
+    }
+    function wxIcon(code){
+      if(code===0) return "☀️";
+      if([1,2].includes(code)) return "🌤️";
+      if(code===3) return "☁️";
+      if([45,48].includes(code)) return "🌫️";
+      if([51,53,55,80,81,82].includes(code)) return "🌦️";
+      if([61,63,65].includes(code)) return "🌧️";
+      if([71,73,75].includes(code)) return "🌨️";
+      if([95,96,99].includes(code)) return "⛈️";
+      return "🌡️";
+    }
+    async function fetchMiniWeather(lat, lon, placeLabel){
+      const url = "https://api.open-meteo.com/v1/forecast"
+        + `?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}`
+        + "&current_weather=true&timezone=America%2FArgentina%2FBuenos_Aires";
+
+      const r = await fetch(url, { cache:"no-store" });
+      const j = await r.json();
+
+      const box = document.getElementById("wxMini");
+      const iconEl = document.getElementById("wxMiniIcon");
+      const textEl = document.getElementById("wxMiniText");
+      if(!box || !iconEl || !textEl) return;
+
+      if(j && j.current_weather){
+        const t = Math.round(j.current_weather.temperature);
+        const code = j.current_weather.weathercode;
+        iconEl.textContent = wxIcon(code);
+        textEl.textContent = `Clima • Ahora: ${t}° • ${wxCodeToText(code)} • ${placeLabel}`;
+        box.style.display = "inline-flex";
+      } else {
+        box.style.display = "none";
+      }
+    }
+    function initMiniWeather(){
+      try{
+        if ("geolocation" in navigator){
+          navigator.geolocation.getCurrentPosition(
+            (pos) => fetchMiniWeather(pos.coords.latitude, pos.coords.longitude, "Tu ubicación"),
+            () => fetchMiniWeather(DEFAULT_LAT, DEFAULT_LON, "San Miguel"),
+            { enableHighAccuracy:false, timeout:4000, maximumAge: 10*60*1000 }
+          );
+        } else {
+          fetchMiniWeather(DEFAULT_LAT, DEFAULT_LON, "San Miguel");
+        }
+      }catch(e){}
+    }
+
+    /**************************************************************
+     * CONTADOR DE ROJOS (Trabajos atrasados)
+     * (usa la misma lógica que tu tablero viejo: dLeft <= 0 y no LISTO) :contentReference[oaicite:5]{index=5}
+     **************************************************************/
+    function todayLocal(){ const d=new Date(); d.setHours(0,0,0,0); return d; }
+    function safe(v){ return (v ?? '').toString().trim(); }
+    function cleanInvisible(s){
+      return safe(s).replace(/[\u00A0\u200B-\u200D\uFEFF]/g,' ').replace(/\s+/g,' ').trim();
+    }
+    const norm = (s)=> cleanInvisible(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+    function isListo(estadoRaw){
+      const e = norm(estadoRaw);
+      return e.includes('LISTO') || e.includes('ENTREGADO');
+    }
+    function parseAnyToDate(s){
+      if (s instanceof Date && !isNaN(s)) { const d=new Date(s.getTime()); d.setHours(0,0,0,0); return d; }
+      if (typeof s === 'number'){ const d=new Date(s); if(!isNaN(d)) { d.setHours(0,0,0,0); return d; } }
+      const str=safe(s); if(!str) return null;
+      const m=str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+      if(m){
+        let[,dd,mm,yy]=m;
+        if(yy.length===2) yy='20'+yy;
+        const d=new Date(+yy,+mm-1,+dd);
+        d.setHours(0,0,0,0);
+        return isNaN(d)?null:d;
+      }
+      const d=new Date(str);
+      if(!isNaN(d)){ d.setHours(0,0,0,0); return d; }
+      return null;
+    }
+    function daysUntil(s){
+      const d=parseAnyToDate(s);
+      if(!d) return Infinity;
+      return Math.floor((d - todayLocal())/86400000);
+    }
+
+    async function refreshPendientesRojos(){
+      const pill = document.getElementById("pendPill");
+      if(!pill) return;
+
+      try{
+        const ts = Date.now();
+        const url = `${PENDIENTES_API_URL}?action=tablero&_ts=${ts}`;
+        const r = await fetch(url, { cache:'no-store' });
+        const text = await r.text();
+        if(!r.ok) throw new Error(`HTTP ${r.status}`);
+
+        let json;
+        try { json = JSON.parse(text); }
+        catch { throw new Error("No JSON"); }
+
+        const arr = Array.isArray(json) ? json : (Array.isArray(json.items) ? json.items : []);
+        let rojos = 0;
+
+        for (const o of arr){
+          const retira = o.retira ?? o.C ?? o.c ?? o.fechaRetira ?? o['Fecha retira'] ?? '';
+          const estado = o.estado ?? o.Estado ?? o.status ?? o.A ?? o.a ?? o.E ?? o.e ?? o['Estado'] ?? '';
+          const dLeft = daysUntil(retira);
+
+          if (!isListo(estado) && isFinite(dLeft) && dLeft <= 0) rojos++;
+        }
+
+        pill.textContent = String(rojos);
+        pill.style.display = (rojos === 0) ? "none" : "inline-flex";
+      }catch(e){
+        // Si falla, no molestamos con rojo; dejamos "—"
+        pill.textContent = "—";
+        pill.style.display = "inline-flex";
+      }
+    }
+
+    // INIT
+    setFechaYMensaje();
+    refreshWA();
+    initMiniWeather();
+    refreshPendientesRojos();
+
+    // REFRESH
+    setInterval(setFechaYMensaje, 60 * 1000);
+    setInterval(refreshWA, 15 * 1000);
+    setInterval(initMiniWeather, 10 * 60 * 1000);
+    setInterval(refreshPendientesRojos, 30 * 1000);
+  </script>
+</body>
+</html>

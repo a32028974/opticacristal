@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script type="module" src="../opticos/js/guard.js"></script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para virtual</title>
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+  <!-- Overlay de búsqueda -->
+  <div id="overlay" class="overlay hidden">
+    <div class="spinner"></div>
+    <p>Buscando…</p>
+  </div>
+
+  <!-- Modal de escaneo -->
+  <div id="scanModal" class="scan-modal">
+    <div id="scanBox" class="scan-box">
+      <div class="scan-head">
+        <h3>Escanear código de barras</h3>
+        <button id="scanClose" class="scan-close">Cerrar</button>
+      </div>
+      <video id="scanVideo" class="scan-video" playsinline muted></video>
+      <div id="scanHint" class="scan-hint">Apuntá al código hasta que se detecte automáticamente.</div>
+    </div>
+  </div>
+
+  <main class="app">
+    <!-- Controles (no imprimen) -->
+    <section class="controls">
+      <label class="field">
+        N° de trabajo
+        <input id="nro" type="text" inputmode="numeric" placeholder="Ej: 10212798">
+      </label>
+
+      <button id="btnBuscar">Buscar</button>
+      <button id="btnImprimir" class="minor" disabled>Imprimir</button>
+
+      <!-- NUEVO: Escanear -->
+      <button id="btnScan">Escanear con cámara</button>
+      <a id="btnScanApp" class="button" href="#">Abrir app de escaneo</a>
+    </section>
+
+    <!-- Bloque de 200mm × 120mm (imprime) -->
+    <section id="ticket" class="ticket">
+      <header class="head">
+        <!-- Logo -->
+        <img class="logo" src="logo.png" alt="Óptica Cristal">
+        <div class="brand">
+          <h1>ÓPTICA CRISTAL</h1>
+          <div class="sub">San Miguel</div>
+          <!-- NUEVO: número de trabajo visible -->
+          <div class="nroTrabajo">N° <span id="t-nro"></span></div>
+        </div>
+      </header>
+
+      <div class="row two">
+        <label>Fecha que encarga <input id="t-fecha-encarga" disabled></label>
+        <label>Fecha que retira (estimada) <input id="t-fecha-retira" disabled></label>
+      </div>
+
+      <div class="row">
+        <label>Tipo de cristal
+          <input id="t-tipo-cristal" disabled placeholder="Monofocal / Bifocal / etc.">
+        </label>
+      </div>
+
+      <div class="rx">
+        <div class="rx-row">
+          <div class="rx-item">
+            <span>OD ESF</span><input id="t-od-esf" disabled>
+          </div>
+          <div class="rx-item">
+            <span>OD CIL</span><input id="t-od-cil" disabled>
+          </div>
+          <div class="rx-item">
+            <span>OD EJE</span><input id="t-od-eje" disabled>
+          </div>
+        </div>
+        <div class="rx-row">
+          <div class="rx-item">
+            <span>OI ESF</span><input id="t-oi-esf" disabled>
+          </div>
+          <div class="rx-item">
+            <span>OI CIL</span><input id="t-oi-cil" disabled>
+          </div>
+          <div class="rx-item">
+            <span>OI EJE</span><input id="t-oi-eje" disabled>
+          </div>
+        </div>
+      </div>
+
+      <div class="row two">
+        <label>N° armazón <input id="t-narmazon" disabled placeholder="----"></label>
+        <label>Detalle armazón <input id="t-detalle-armazon" disabled placeholder="Marca / Modelo / Color"></label>
+      </div>
+
+      <div class="row">
+        <label>Apellido y nombre
+          <input id="t-apenom" disabled>
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

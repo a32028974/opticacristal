@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pendientes WhatsApp • Óptica Cristal</title>
+  <style>
+    *{box-sizing:border-box;font-family:system-ui,Segoe UI,Arial}
+    body{margin:0;background:#f3f6fb;color:#0f172a}
+    header{background:#fff;border-bottom:1px solid #e6edf7;padding:12px 14px;position:sticky;top:0}
+    h1{margin:0;font-size:18px}
+    .wrap{max-width:900px;margin:16px auto;padding:0 12px}
+    .card{background:#fff;border:1px solid #e6edf7;border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(15,23,42,.06)}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px;border-bottom:1px solid #eef2f7;text-align:left;font-size:14px}
+    th{color:#64748b;font-weight:800}
+    .btn{padding:8px 12px;border-radius:999px;border:1px solid #cfe0ff;background:#eef4ff;color:#1d4ed8;font-weight:900;cursor:pointer}
+    .btn:hover{filter:brightness(.98)}
+    .muted{color:#64748b;font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pendientes WhatsApp</h1>
+    <div class="muted">Últimos mensajes entrantes. “Resolver” los quita de pendientes.</div>
+  </header>
+
+  <div class="wrap">
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Número</th>
+            <th>Último mensaje</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="tb">
+          <tr><td colspan="3" class="muted">Cargando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+<script>
+async function load(){
+  const tb = document.getElementById("tb");
+  tb.innerHTML = `<tr><td colspan="3" class="muted">Cargando...</td></tr>`;
+  const r = await fetch("./list.php", { cache:"no-store" });
+  const j = await r.json();
+  const items = (j && j.ok && Array.isArray(j.items)) ? j.items : [];
+
+  if(items.length === 0){
+    tb.innerHTML = `<tr><td colspan="3" class="muted">No hay pendientes 🎉</td></tr>`;
+    return;
+  }
+
+  tb.innerHTML = items.map(it => {
+    const phone = it.from || "";
+    const text = it.lastText || "";
+    return `
+  <tr>
+    <td>${phone}</td>
+    <td>${text}</td>
+    <td style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn" onclick="openChat('${phone}')">Responder</button>
+      <button class="btn" onclick="resolve('${phone}')">Resolver</button>
+    </td>
+  </tr>
+`;
+
+  }).join("");
+}
+
+async function resolve(phone){
+  await fetch("./resolve.php?phone=" + encodeURIComponent(phone), { cache:"no-store" });
+  load();
+}
+function openChat(phone){
+  // wa.me funciona bien para abrir chat, y si estás en PC te deriva a web.whatsapp.com
+  const url = "https://wa.me/" + phone;
+  window.open(url, "_blank", "noopener");
+}
+
+load();
+setInterval(load, 15000);
+</script>
+</body>
+</html>
